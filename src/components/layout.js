@@ -13,6 +13,22 @@ const StyledContent = styled.div`
 const Layout = ({ children, location }) => {
   const isHome = location.pathname === '/';
   const [isLoading, setIsLoading] = useState(isHome);
+  const [themeName, setThemeName] = useState('light');
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      setThemeName(savedTheme);
+      document.body.className = savedTheme === 'dark' ? 'dark-mode' : '';
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const newTheme = themeName === 'light' ? 'dark' : 'light';
+    setThemeName(newTheme);
+    localStorage.setItem('theme', newTheme);
+    document.body.className = newTheme === 'dark' ? 'dark-mode' : '';
+  };
 
   // Sets target="_blank" rel="noopener noreferrer" on external links
   const handleExternalLinks = () => {
@@ -62,7 +78,7 @@ const Layout = ({ children, location }) => {
             <Loader finishLoading={() => setIsLoading(false)} />
           ) : (
             <StyledContent>
-              <Nav isHome={isHome} />
+              <Nav isHome={isHome} toggleTheme={toggleTheme} />
               <Social isHome={isHome} />
               <Email isHome={isHome} />
 

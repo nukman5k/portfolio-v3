@@ -40,9 +40,9 @@ module.exports = {
   ],
 
   colors: {
-    green: '#64ffda',
-    navy: '#0a192f',
-    darkNavy: '#020c1b',
+    green: '#4F46E5',
+    navy: '#F8FAFC',
+    darkNavy: '#F1F5F9',
   },
 
   srConfig: (delay = 200, viewFactor = 0.25) => ({

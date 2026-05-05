@@ -7,7 +7,7 @@ import { navLinks } from '@config';
 import { loaderDelay } from '@utils';
 import { useScrollDirection, usePrefersReducedMotion } from '@hooks';
 import { Menu } from '@components';
-import { IconLogo, IconHex } from '@components/icons';
+import { IconLogo, IconHex, IconTheme } from '@components/icons';
 
 const StyledHeader = styled.header`
   ${({ theme }) => theme.mixins.flexBetween};
@@ -17,7 +17,7 @@ const StyledHeader = styled.header`
   padding: 0px 50px;
   width: 100%;
   height: var(--nav-height);
-  background-color: rgba(10, 25, 47, 0.85);
+  background-color: var(--navy);
   filter: none !important;
   pointer-events: auto !important;
   user-select: auto !important;
@@ -38,7 +38,7 @@ const StyledHeader = styled.header`
       css`
         height: var(--nav-scroll-height);
         transform: translateY(0px);
-        background-color: rgba(10, 25, 47, 0.85);
+        background-color: var(--navy);
         box-shadow: 0 10px 30px -10px var(--navy-shadow);
       `};
 
@@ -150,7 +150,30 @@ const StyledLinks = styled.div`
   }
 `;
 
-const Nav = ({ isHome }) => {
+const StyledThemeButton = styled.button`
+  ${({ theme }) => theme.mixins.flexCenter};
+  background-color: transparent;
+  color: var(--green);
+  border: 1px solid var(--green);
+  border-radius: var(--border-radius);
+  padding: 0.5rem;
+  margin-left: 15px;
+  line-height: 1;
+  transition: var(--transition);
+
+  &:hover,
+  &:focus {
+    background-color: var(--green-tint);
+    outline: none;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+`;
+
+const Nav = ({ isHome, toggleTheme }) => {
   const [isMounted, setIsMounted] = useState(!isHome);
   const scrollDirection = useScrollDirection('down');
   const [scrolledToTop, setScrolledToTop] = useState(true);
@@ -211,6 +234,12 @@ const Nav = ({ isHome }) => {
     </a>
   );
 
+  const ThemeToggle = (
+    <StyledThemeButton onClick={toggleTheme} aria-label="Toggle Theme">
+      <IconTheme />
+    </StyledThemeButton>
+  );
+
   return (
     <StyledHeader scrollDirection={scrollDirection} scrolledToTop={scrolledToTop}>
       <StyledNav>
@@ -228,6 +257,7 @@ const Nav = ({ isHome }) => {
                   ))}
               </ol>
               <div>{ResumeLink}</div>
+              {ThemeToggle}
             </StyledLinks>
 
             <Menu />
@@ -266,6 +296,16 @@ const Nav = ({ isHome }) => {
                   </CSSTransition>
                 )}
               </TransitionGroup>
+              <TransitionGroup component={null}>
+                {isMounted && (
+                  <CSSTransition classNames={fadeDownClass} timeout={timeout}>
+                    <div
+                      style={{ transitionDelay: `${isHome ? (navLinks.length + 1) * 100 : 0}ms` }}>
+                      {ThemeToggle}
+                    </div>
+                  </CSSTransition>
+                )}
+              </TransitionGroup>
             </StyledLinks>
 
             <TransitionGroup component={null}>
@@ -284,6 +324,7 @@ const Nav = ({ isHome }) => {
 
 Nav.propTypes = {
   isHome: PropTypes.bool,
+  toggleTheme: PropTypes.func,
 };
 
 export default Nav;
